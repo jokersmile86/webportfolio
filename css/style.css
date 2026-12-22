@@ -1,0 +1,420 @@
+
+/* ========================================
+   1. CSS 기본 설정 및 변수
+======================================== */
+
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #1e293b;
+
+    --background-color: #f8fafc;
+    --surface-color: #ffffff;
+
+    --text-color: #1e293b;
+    --sub-text-color: #64748b;
+
+    --border-color: #e2e8f0;
+
+    --font-family: 'Arial', sans-serif;
+
+    --spacing-small: 10px;
+    --spacing-medium: 20px;
+    --spacing-large: 40px;
+
+    --border-radius: 12px;
+
+    --transition: 0.3s ease;
+}
+
+/* 다크 모드 변수 */
+
+[data-theme="dark"] {
+    --background-color: #0f172a;
+    --surface-color: #1e293b;
+
+    --text-color: #f1f5f9;
+    --sub-text-color: #94a3b8;
+
+    --border-color: #334155;
+}
+
+/* ========================================
+   2. 전체 기본 스타일
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+
+    background-color: var(--background-color);
+    color: var(--text-color);
+
+    line-height: 1.6;
+
+    transition: background-color var(--transition),
+                color var(--transition);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* ========================================
+   3. Header / Navigation
+======================================== */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background-color: var(--surface-color);
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+nav {
+    max-width: 1200px;
+    margin: 0 auto;
+
+    padding: 20px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+nav ul {
+    display: flex;
+    gap: 30px;
+}
+
+nav ul a {
+    transition: color var(--transition);
+}
+
+nav ul a:hover {
+    color: var(--primary-color);
+}
+
+#theme-toggle,
+#menu-toggle {
+    padding: 10px 16px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: var(--primary-color);
+    color: white;
+
+    transition: var(--transition);
+}
+
+#theme-toggle:hover,
+#menu-toggle:hover {
+    opacity: 0.8;
+}
+
+#menu-toggle {
+    display: none;
+}
+
+/* ========================================
+   4. 공통 Section
+======================================== */
+
+section {
+    max-width: 1200px;
+    margin: 0 auto;
+
+    padding: 100px 20px;
+}
+
+section h2 {
+    font-size: 32px;
+    margin-bottom: 40px;
+
+    text-align: center;
+}
+
+/* ========================================
+   5. Hero
+======================================== */
+
+#hero {
+    min-height: 650px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+}
+
+#hero h1 {
+    font-size: 52px;
+    margin-bottom: 20px;
+}
+
+#hero p {
+    font-size: 20px;
+    color: var(--sub-text-color);
+
+    margin-bottom: 30px;
+}
+
+#hero a {
+    display: inline-block;
+
+    margin: 5px;
+    padding: 12px 24px;
+
+    background-color: var(--primary-color);
+    color: white;
+
+    border-radius: 8px;
+
+    transition: transform var(--transition);
+}
+
+#hero a:hover {
+    transform: translateY(-4px);
+}
+
+/* ========================================
+   6. About
+======================================== */
+
+#about {
+    display: flex;
+    flex-wrap: wrap;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 50px;
+}
+
+#about h2 {
+    width: 100%;
+}
+
+#about img {
+    width: 250px;
+    height: 250px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+}
+
+#about p {
+    max-width: 500px;
+
+    font-size: 18px;
+    color: var(--sub-text-color);
+}
+
+/* ========================================
+   7. Skills
+======================================== */
+
+#skills ul {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(150px, 1fr));
+
+    gap: 20px;
+}
+
+#skills li {
+    padding: 30px;
+
+    text-align: center;
+
+    background-color: var(--surface-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+
+    transition: transform var(--transition);
+}
+
+#skills li:hover {
+    transform: translateY(-5px);
+}
+
+/* ========================================
+   8. Projects
+======================================== */
+
+#project-list {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(250px, 1fr));
+
+    gap: 25px;
+}
+
+#project-list > * {
+    padding: 25px;
+
+    background-color: var(--surface-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* ========================================
+   9. Contact
+======================================== */
+
+#contact-form {
+    max-width: 600px;
+
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+#contact-form div {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+#contact-form input,
+#contact-form textarea {
+    padding: 14px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+
+    background-color: var(--surface-color);
+    color: var(--text-color);
+
+    font-family: inherit;
+    font-size: 16px;
+}
+
+#contact-form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+#contact-form button {
+    padding: 15px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: var(--primary-color);
+    color: white;
+
+    font-size: 16px;
+
+    transition: var(--transition);
+}
+
+#contact-form button:hover {
+    opacity: 0.8;
+}
+
+/* ========================================
+   10. Footer
+======================================== */
+
+footer {
+    padding: 30px;
+
+    text-align: center;
+
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+/* ========================================
+   11. 태블릿 반응형
+======================================== */
+
+@media (max-width: 1024px) {
+
+    #hero h1 {
+        font-size: 42px;
+    }
+
+    section {
+        padding: 80px 30px;
+    }
+
+}
+
+/* ========================================
+   12. 모바일 반응형
+======================================== */
+
+@media (max-width: 768px) {
+
+    nav ul {
+        display: none;
+    }
+
+    #menu-toggle {
+        display: block;
+    }
+
+    #hero h1 {
+        font-size: 32px;
+    }
+
+    #hero p {
+        font-size: 16px;
+    }
+
+    section {
+        padding: 60px 20px;
+    }
+
+    #about {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
