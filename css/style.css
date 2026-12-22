@@ -393,9 +393,18 @@ footer {
 @media (max-width: 768px) {
 
     nav ul {
-        display: none;
+        flex-wrap: wrap;
     }
 
+    nav ul.active {
+        display: flex;
+        flex-direction: column;
+
+        width: 100%;
+        gap: 15px;
+
+        padding-top: 20px;
+    }
     #menu-toggle {
         display: block;
     }

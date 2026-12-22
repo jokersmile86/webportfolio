@@ -17,7 +17,7 @@
         <nav>
             <a href="#hero" class="logo">My Portfolio</a>
 
-            <ul>
+            <ul id="nav-menu">
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
@@ -25,11 +25,12 @@
             </ul>
 
             <button type="button" id="theme-toggle">
-                Dark Mode
+                🌙 Dark Mode
             </button>
-
-            <button type="button" id="menu-toggle">
-                Menu
+            <button type="button" id="menu-toggle"
+                    aria-label="메뉴 열기"
+                    aria-expanded="false">
+                ☰
             </button>
         </nav>
     </header>
