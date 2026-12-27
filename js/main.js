@@ -237,19 +237,21 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 function validateName() {
     if (!nameInput.value.trim()) {
         nameError.textContent = "이름을 입력해 주세요.";
+        nameInput.classList.add("invalid");
         return false;
     }
 
     nameError.textContent = "";
+    nameInput.classList.remove("invalid");
     return true;
 }
-
 // 이메일 검사 함수
 function validateEmail() {
     const email = emailInput.value.trim();
 
     if (!email) {
         emailError.textContent = "이메일을 입력해 주세요.";
+        emailInput.classList.add("invalid")
         return false;
     }
 
@@ -259,6 +261,7 @@ function validateEmail() {
     }
 
     emailError.textContent = "";
+    emailInput.classList.remove("invalid")
     return true;
 }
 
@@ -266,10 +269,12 @@ function validateEmail() {
 function validateMessage() {
     if (!messageInput.value.trim()) {
         messageError.textContent = "메시지를 입력해 주세요.";
+        messageInput.classList.add("invalid")
         return false;
     }
 
     messageError.textContent = "";
+    messageInput.classList.remove("invalid")
     return true;
 }
 

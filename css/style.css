@@ -778,3 +778,17 @@ section {
     margin-top: 5px;
     min-height: 18px;
 }
+
+/* 폼 입력 오류 상태 */
+.form-group input.invalid,
+.form-group textarea.invalid {
+    border: 1px solid #dc2626;
+    outline: none;
+}
+
+/* 입력 요소에 포커스가 있을 때 */
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
