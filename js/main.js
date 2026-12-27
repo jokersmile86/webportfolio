@@ -15,6 +15,8 @@ const themeToggle = document.querySelector("#theme-toggle");
 // HTML body
 const body = document.body;
 
+const retryButton = document.querySelector("#retry-github");
+
 
 /* ========================================
    2. 햄버거 메뉴 이벤트
@@ -139,6 +141,8 @@ async function fetchGitHubProjects() {
     try {
         githubStatus.textContent = "GitHub 저장소를 불러오는 중...";
 
+        retryButton.style.display = "none";
+
         const response = await fetch(
             "https://api.github.com/users/jokersmile86/repos?sort=updated&per_page=6"
         );
@@ -153,6 +157,7 @@ async function fetchGitHubProjects() {
         if (repositories.length === 0) {
             projectList.replaceChildren();
             githubStatus.textContent = "표시할 공개 저장소가 없습니다.";
+            retryButton.style.display = "none";
             return;
         }
 
@@ -185,6 +190,7 @@ async function fetchGitHubProjects() {
 
         githubStatus.textContent =
             `총 ${repositories.length}개의 공개 저장소를 불러왔습니다.`;
+        retryButton.style.display = "none";
     } catch (error) {
     console.error("GitHub API 오류:", error);
 
@@ -194,11 +200,16 @@ async function fetchGitHubProjects() {
     // 오류 메시지 표시
     githubStatus.textContent =
         "저장소를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.";
+
+    retryButton.style.display = "inline-block";
     }
 }
 
 // 함수 실행
 fetchGitHubProjects();
+retryButton.addEventListener("click", () => {
+    fetchGitHubProjects();
+});
 
 // Contact 폼 입력값 검증
 const contactForm = document.querySelector("#contact-form");
