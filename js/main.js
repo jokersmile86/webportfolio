@@ -41,23 +41,30 @@ menuToggle.addEventListener("click", () => {
    3. 다크 모드 이벤트
 ======================================== */
 
-themeToggle.addEventListener("click", () => {
+// 테마 적용 함수
+function applyTheme(theme) {
+    body.dataset.theme = theme;
 
-    // 다크 모드 전환
-    const isDark = body.dataset.theme === "dark";
-
-    if (isDark) {
-
-        body.dataset.theme = "light";
-        themeToggle.textContent = "🌙 Dark Mode";
-
-    } else {
-
-        body.dataset.theme = "dark";
+    if (theme === "dark") {
         themeToggle.textContent = "☀️ Light Mode";
-
+    } else {
+        themeToggle.textContent = "🌙 Dark Mode";
     }
+}
 
+// 저장된 테마 불러오기
+const savedTheme = localStorage.getItem("theme") || "light";
+applyTheme(savedTheme);
+
+// 다크 모드 버튼
+themeToggle.addEventListener("click", () => {
+    const currentTheme = body.dataset.theme;
+    const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+    applyTheme(newTheme);
+
+    // 선택한 테마 저장
+    localStorage.setItem("theme", newTheme);
 });
 
 
