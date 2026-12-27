@@ -608,6 +608,16 @@ GitHub API 응답 데이터를 곧바로 DOM에 추가하지 않고, 다음 두 
 
 현재 스타일시트는 데스크톱 레이아웃을 먼저 잡은 뒤 `max-width`로 축소하는 방식(Desktop-First)으로 작성되어 있습니다. 추후 **모바일 퍼스트(`min-width` 확장 방식)**로 리팩터링하면 모바일 환경에서 불필요한 스타일 덮어쓰기를 줄이고 초기 로딩 시 핵심 콘텐츠부터 빠르게 렌더링할 수 있다는 장점이 있습니다.
 
+### 12-12. 보너스 기능 구현
+
+#### ① 프로젝트 언어별 필터링 (`filter()` + 이벤트 위임)
+- GitHub API로 불러온 저장소 목록에서 `map()`과 `Set`으로 중복 없는 언어 목록(`All`, `HTML`, `JavaScript`, `Python` 등)을 추출해 필터 버튼을 동적으로 생성했습니다.
+- 필터 버튼 클릭 시 상위 컨테이너(`#project-filters`)에 등록한 **이벤트 위임** 리스너가 `STATE.selectedLanguage` 값을 변경하고 `renderProjects()`를 다시 호출합니다.
+- 선택된 언어에 맞춰 `repositories.filter(...)`로 카드를 즉시 걸러내어 **이벤트 → 상태 변경 → DOM 업데이트** 흐름을 확장했습니다.
+
+#### ② Hero 섹션 타이핑 효과
+- `setTimeout`과 문자열 `slice()`를 활용해 Hero 제목 영역(`#typing-text`)에 문구가 한 글자씩 입력·삭제되며 순환하는 타이핑 효과를 구현했습니다.
+- 커서 깜빡임은 CSS `@keyframes blink` 애니메이션으로 분리해 JS 부하를 줄였습니다.
 ---
 
 **GitHub Repository:** [jokersmile86/webportfolio](https://github.com/jokersmile86/webportfolio)

@@ -6,7 +6,8 @@ const STATE = {
     theme: localStorage.getItem("theme") || "light",
     isMenuOpen: false,
     apiStatus: "idle", // "idle" | "loading" | "success" | "empty" | "error"
-    repositories: []
+    repositories: [],
+    selectedLanguage: "All" // 보너스: 현재 선택된 언어 필터
 };
 
 /* ========================================
@@ -34,6 +35,10 @@ const emailError = document.querySelector("#email-error");
 const messageError = document.querySelector("#message-error");
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// 보너스 과제
+const projectFilters = document.querySelector("#project-filters");
+const typingTextEl = document.querySelector("#typing-text");
 
 /* ========================================
    2. 햄버거 메뉴 (이벤트 위임 포함)
@@ -143,15 +148,35 @@ function createProjectCardHTML(repo) {
     `;
 }
 
+function renderFilterButtons() {
+    if (!projectFilters) return;
+
+    const visibleRepos = STATE.repositories.filter((repo) => !repo.fork);
+    // 저장소의 언어 목록을 중복 없이 추출 (언어 미지정 항목 제외)
+    const languages = [
+        "All",
+        ...new Set(visibleRepos.map((repo) => repo.language).filter(Boolean))
+    ];
+
+    projectFilters.innerHTML = languages
+        .map((lang) => {
+            const isActive = STATE.selectedLanguage === lang ? "active" : "";
+            return `<button type="button" class="filter-btn ${isActive}" data-language="${lang}">${lang}</button>`;
+        })
+        .join("");
+}
+
 function renderProjects() {
     if (STATE.apiStatus === "loading") {
         githubStatus.textContent = "GitHub 저장소를 불러오는 중...";
         retryButton.style.display = "none";
+        projectFilters.innerHTML = "";
         return;
     }
 
     if (STATE.apiStatus === "error") {
         projectList.replaceChildren();
+        projectFilters.innerHTML = "";
         githubStatus.textContent =
             "저장소를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.";
         retryButton.style.display = "inline-block";
@@ -160,20 +185,40 @@ function renderProjects() {
 
     if (STATE.apiStatus === "empty") {
         projectList.replaceChildren();
+        projectFilters.innerHTML = "";
         githubStatus.textContent = "표시할 공개 저장소가 없습니다.";
         retryButton.style.display = "none";
         return;
     }
+    // 1) 포크 제외
+    const nonForkRepos = STATE.repositories.filter((repo) => !repo.fork);
 
-    // filter: 포크 저장소 제외 / map: 저장소 객체 배열 -> HTML 카드 배열 변환
-    const visibleRepos = STATE.repositories.filter((repo) => !repo.fork);
-    const cardsHTML = visibleRepos.map(createProjectCardHTML).join("");
+    // 2) 선택된 언어로 추가 필터링
+    const filteredRepos =
+        STATE.selectedLanguage === "All"
+            ? nonForkRepos
+            : nonForkRepos.filter(
+                  (repo) => repo.language === STATE.selectedLanguage
+              );
 
-    projectList.innerHTML = cardsHTML;
+    // 필터 버튼 및 프로젝트 카드 렌더링
+    renderFilterButtons();
+    projectList.innerHTML = filteredRepos.map(createProjectCardHTML).join("");
+
     githubStatus.textContent =
-        `총 ${visibleRepos.length}개의 공개 저장소를 불러왔습니다.`;
+        STATE.selectedLanguage === "All"
+            ? `총 ${filteredRepos.length}개의 공개 저장소를 불러왔습니다.`
+            : `${STATE.selectedLanguage} 프로젝트 ${filteredRepos.length}개를 표시 중입니다.`;
     retryButton.style.display = "none";
 }
+// 이벤트 위임: 필터 버튼 클릭 처리
+projectFilters.addEventListener("click", (event) => {
+    const button = event.target.closest(".filter-btn");
+    if (!button) return;
+
+    STATE.selectedLanguage = button.dataset.language;
+    renderProjects();
+});
 
 async function fetchGitHubProjects() {
     STATE.apiStatus = "loading";
@@ -270,3 +315,46 @@ contactForm.addEventListener("submit", (event) => {
     formFeedback.className = "feedback-success";
     contactForm.reset();
 });
+
+/* ========================================
+   7. 보너스: Hero 타이핑 효과
+======================================== */
+
+const typingMessages = [
+    "Hello, I'm Jo",
+    "Frontend Learner",
+    "Building with Vanilla JS"
+];
+
+let messageIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
+
+function runTypingEffect() {
+    if (!typingTextEl) return;
+
+    const currentMessage = typingMessages[messageIndex];
+
+    if (isDeleting) {
+        charIndex -= 1;
+    } else {
+        charIndex += 1;
+    }
+
+    typingTextEl.textContent = currentMessage.slice(0, charIndex);
+
+    let delay = isDeleting ? 60 : 120;
+
+    if (!isDeleting && charIndex === currentMessage.length) {
+        isDeleting = true;
+        delay = 1500; // 문장 완성 후 잠시 대기
+    } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        messageIndex = (messageIndex + 1) % typingMessages.length;
+        delay = 400; // 다음 문장 시작 전 대기
+    }
+
+    setTimeout(runTypingEffect, delay);
+}
+
+runTypingEffect();

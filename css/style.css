@@ -807,3 +807,65 @@ section {
     outline: 2px solid var(--primary-color);
     outline-offset: 2px;
 }
+
+/* ========================================
+   보너스: Hero 타이핑 커서
+======================================== */
+
+.cursor {
+    display: inline-block;
+    margin-left: 4px;
+    color: var(--primary-color);
+    font-weight: normal;
+    animation: blink 0.8s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* ========================================
+   보너스: 프로젝트 언어 필터 버튼
+======================================== */
+
+.project-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px auto 30px;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    font-size: 14px;
+    transition: background-color var(--transition),
+                color var(--transition),
+                border-color var(--transition);
+}
+
+.filter-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.filter-btn.active {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+/* 폼 피드백 색상 (인라인 style 대체) */
+.feedback-error {
+    color: #dc2626;
+}
+
+.feedback-success {
+    color: #16a34a;
+}

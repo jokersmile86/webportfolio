@@ -40,7 +40,7 @@
 
         <!-- Hero -->
         <section id="hero">
-            <h1>Hello, I'm Jo</h1>
+            <h1><span id="typing-text">Hello, I'm Jo</span><span class="cursor" aria-hidden="true">|</span></h1>
             <p>Welcome to my portfolio website.</p>
 
             <a href="#projects">View Projects</a>
@@ -124,6 +124,8 @@
             <button type="button" id="retry-github">
                 다시 시도
             </button>
+            <!-- 보너스: 언어별 필터 버튼 영역 -->
+            <div id="project-filters" class="project-filters" role="group" aria-label="프로젝트 언어 필터"></div>
             <div id="project-list" class="projects-container">
                 <!-- GitHub API에서 프로젝트 카드가 자동 생성됩니다. -->
             </div>
