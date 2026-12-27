@@ -390,21 +390,36 @@ footer {
    12. 모바일 반응형
 ======================================== */
 
+
 @media (max-width: 768px) {
 
-    nav ul {
-        flex-wrap: wrap;
+    nav {
+        position: relative;
     }
 
-    nav ul.active {
-        display: flex;
-        flex-direction: column;
+    /* 메뉴 기본 상태: 숨김 */
+    nav ul {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
 
         width: 100%;
+        padding: 20px;
+
+        flex-direction: column;
         gap: 15px;
 
-        padding-top: 20px;
+        background-color: var(--surface-color);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
     }
+
+    /* 햄버거 버튼 클릭 시 메뉴 표시 */
+    nav ul.active {
+        display: flex;
+    }
+
     #menu-toggle {
         display: block;
     }
@@ -425,8 +440,8 @@ footer {
         flex-direction: column;
         text-align: center;
     }
-
 }
+
 
 /* 스크롤 시 헤더 */
 header {
