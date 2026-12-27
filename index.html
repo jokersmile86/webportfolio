@@ -51,34 +51,128 @@
         <section id="about">
             <h2>About Me</h2>
 
-            <img
-                src="images/profile.jpg"
-                alt="프로필 사진"
-            >
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="images/profile.jpg" alt="프로필 사진">
+                </div>
 
-            <p>
-                안녕하세요. 저를 소개하는 공간입니다.
-            </p>
+                <div class="about-text">
+                    <h3>안녕하세요!</h3>
+
+                    <p>
+                        새로운 기술을 배우고 직접 구현하는 과정을
+                        즐기는 개발자 지망생입니다.
+                    </p>
+
+                    <p>
+                        Python을 활용한 프로그램 개발부터
+                        HTML, CSS, JavaScript를 이용한 웹 개발까지
+                        다양한 기술을 학습하고 있습니다.
+                    </p>
+
+                    <p>
+                        작은 기능이라도 직접 구현하고,
+                        문제를 해결하면서 성장하는 개발자가 되고 싶습니다.
+                    </p>
+                </div>
+            </div>
         </section>
 
         <!-- Skills -->
         <section id="skills">
             <h2>My Skills</h2>
 
-            <ul>
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JavaScript</li>
-                <li>Git & GitHub</li>
-            </ul>
+            <div class="skills-container">
+
+                <div class="skill-card">
+                    <h3>Frontend</h3>
+                    <div class="skill-tags">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Programming</h3>
+                    <div class="skill-tags">
+                        <span>Python</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Development Tools</h3>
+                    <div class="skill-tags">
+                        <span>Git</span>
+                        <span>GitHub</span>
+                        <span>VS Code</span>
+                        <span>Docker</span>
+                    </div>
+                </div>
+
+            </div>
         </section>
 
         <!-- Projects -->
         <section id="projects">
             <h2>My Projects</h2>
 
-            <div id="project-list">
-                <p>프로젝트를 불러오는 영역입니다.</p>
+            <p id="github-status">GitHub 저장소를 불러오는 중...</p>
+            <div id="project-list" class="projects-container">
+
+                <article class="project-card">
+                    <h3>Python Quiz Game</h3>
+                    <p>
+                        Python을 활용해 사용자 입력, 퀴즈 진행,
+                        점수 관리 및 JSON 파일 저장 기능을 구현한 프로젝트입니다.
+                    </p>
+                    <div class="project-tags">
+                        <span>Python</span>
+                        <span>JSON</span>
+                    </div>
+                    <a href="https://github.com/jokersmile86/1-2quizgame"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                        GitHub 바로가기
+                    </a>
+                </article>
+
+                <article class="project-card">
+                    <h3>Docker Web Server</h3>
+                    <p>
+                        Dockerfile과 Docker Compose를 활용해
+                        NGINX 웹 서버와 컨테이너 환경을 구축한 프로젝트입니다.
+                    </p>
+                    <div class="project-tags">
+                        <span>Docker</span>
+                        <span>Linux</span>
+                        <span>NGINX</span>
+                    </div>
+                    <a href="https://github.com/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                        GitHub 바로가기
+                    </a>
+                </article>
+
+                <article class="project-card">
+                    <h3>My Portfolio Website</h3>
+                    <p>
+                        HTML, CSS, JavaScript를 이용해
+                        반응형 자기소개 웹사이트를 제작하고 있습니다.
+                    </p>
+                    <div class="project-tags">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+                    <a href="https://github.com/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                        GitHub 바로가기
+                    </a>
+                </article>
+
             </div>
         </section>
 
@@ -128,6 +222,8 @@
             GitHub
         </a>
     </footer>
-
+    <button type="button" id="scroll-top" aria-label="맨 위로 이동">
+        ↑
+    </button>
 </body>
 </html>
