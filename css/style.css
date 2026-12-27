@@ -770,3 +770,11 @@ section {
         bottom: 15px;
     }
 }
+
+/* Contact 폼 오류 메시지 */
+.error-message {
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 5px;
+    min-height: 18px;
+}

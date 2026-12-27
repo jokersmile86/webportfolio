@@ -211,34 +211,90 @@ retryButton.addEventListener("click", () => {
     fetchGitHubProjects();
 });
 
-// Contact 폼 입력값 검증
+
+
+/* ========================================
+   Contact 폼 입력값 검증
+======================================== */
+
 const contactForm = document.querySelector("#contact-form");
 const formFeedback = document.querySelector("#form-feedback");
 
+// 입력 요소
+const nameInput = document.querySelector("#name");
+const emailInput = document.querySelector("#email");
+const messageInput = document.querySelector("#message");
+
+// 오류 메시지 요소
+const nameError = document.querySelector("#name-error");
+const emailError = document.querySelector("#email-error");
+const messageError = document.querySelector("#message-error");
+
+// 이메일 형식 검사
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// 이름 검사 함수
+function validateName() {
+    if (!nameInput.value.trim()) {
+        nameError.textContent = "이름을 입력해 주세요.";
+        return false;
+    }
+
+    nameError.textContent = "";
+    return true;
+}
+
+// 이메일 검사 함수
+function validateEmail() {
+    const email = emailInput.value.trim();
+
+    if (!email) {
+        emailError.textContent = "이메일을 입력해 주세요.";
+        return false;
+    }
+
+    if (!emailPattern.test(email)) {
+        emailError.textContent = "올바른 이메일 주소를 입력해 주세요.";
+        return false;
+    }
+
+    emailError.textContent = "";
+    return true;
+}
+
+// 메시지 검사 함수
+function validateMessage() {
+    if (!messageInput.value.trim()) {
+        messageError.textContent = "메시지를 입력해 주세요.";
+        return false;
+    }
+
+    messageError.textContent = "";
+    return true;
+}
+
+// 입력하는 순간 해당 항목 검사
+nameInput.addEventListener("input", validateName);
+emailInput.addEventListener("input", validateEmail);
+messageInput.addEventListener("input", validateMessage);
+
+// 폼 제출 검사
 contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const name = document.querySelector("#name").value.trim();
-    const email = document.querySelector("#email").value.trim();
-    const message = document.querySelector("#message").value.trim();
+    const isNameValid = validateName();
+    const isEmailValid = validateEmail();
+    const isMessageValid = validateMessage();
 
-    // 필수 입력 확인
-    if (!name || !email || !message) {
-        formFeedback.textContent = "모든 항목을 입력해 주세요.";
+    const isFormValid =
+        isNameValid && isEmailValid && isMessageValid;
+
+    if (!isFormValid) {
+        formFeedback.textContent = "입력 항목을 다시 확인해 주세요.";
         formFeedback.style.color = "red";
         return;
     }
 
-    // 이메일 형식 확인
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!emailPattern.test(email)) {
-        formFeedback.textContent = "올바른 이메일 주소를 입력해 주세요.";
-        formFeedback.style.color = "red";
-        return;
-    }
-
-    // 입력값 검증 성공
     formFeedback.textContent = "입력이 정상적으로 완료되었습니다!";
     formFeedback.style.color = "green";
 
