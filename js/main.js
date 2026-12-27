@@ -188,3 +188,37 @@ async function fetchGitHubProjects() {
 
 // 함수 실행
 fetchGitHubProjects();
+
+// Contact 폼 입력값 검증
+const contactForm = document.querySelector("#contact-form");
+const formFeedback = document.querySelector("#form-feedback");
+
+contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const name = document.querySelector("#name").value.trim();
+    const email = document.querySelector("#email").value.trim();
+    const message = document.querySelector("#message").value.trim();
+
+    // 필수 입력 확인
+    if (!name || !email || !message) {
+        formFeedback.textContent = "모든 항목을 입력해 주세요.";
+        formFeedback.style.color = "red";
+        return;
+    }
+
+    // 이메일 형식 확인
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+        formFeedback.textContent = "올바른 이메일 주소를 입력해 주세요.";
+        formFeedback.style.color = "red";
+        return;
+    }
+
+    // 입력값 검증 성공
+    formFeedback.textContent = "입력이 정상적으로 완료되었습니다!";
+    formFeedback.style.color = "green";
+
+    contactForm.reset();
+});
