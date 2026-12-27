@@ -151,6 +151,7 @@ async function fetchGitHubProjects() {
 
         // 저장소가 없는 경우
         if (repositories.length === 0) {
+            projectList.replaceChildren();
             githubStatus.textContent = "표시할 공개 저장소가 없습니다.";
             return;
         }
@@ -184,12 +185,15 @@ async function fetchGitHubProjects() {
 
         githubStatus.textContent =
             `총 ${repositories.length}개의 공개 저장소를 불러왔습니다.`;
-
     } catch (error) {
-        console.error("GitHub API 오류:", error);
+    console.error("GitHub API 오류:", error);
 
-        githubStatus.textContent =
-            "저장소를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.";
+    // 기존 저장소 목록 제거
+    projectList.replaceChildren();
+
+    // 오류 메시지 표시
+    githubStatus.textContent =
+        "저장소를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.";
     }
 }
 

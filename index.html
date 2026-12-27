@@ -117,62 +117,12 @@
         <section id="projects">
             <h2>My Projects</h2>
 
-            <p id="github-status">GitHub 저장소를 불러오는 중...</p>
+            <p id="github-status" role="status" aria-live="polite">
+                GitHub 저장소를 불러오는 중...
+            </p>
+
             <div id="project-list" class="projects-container">
-
-                <article class="project-card">
-                    <h3>Python Quiz Game</h3>
-                    <p>
-                        Python을 활용해 사용자 입력, 퀴즈 진행,
-                        점수 관리 및 JSON 파일 저장 기능을 구현한 프로젝트입니다.
-                    </p>
-                    <div class="project-tags">
-                        <span>Python</span>
-                        <span>JSON</span>
-                    </div>
-                    <a href="https://github.com/jokersmile86/1-2quizgame"
-                    target="_blank"
-                    rel="noopener noreferrer">
-                        GitHub 바로가기
-                    </a>
-                </article>
-
-                <article class="project-card">
-                    <h3>Docker Web Server</h3>
-                    <p>
-                        Dockerfile과 Docker Compose를 활용해
-                        NGINX 웹 서버와 컨테이너 환경을 구축한 프로젝트입니다.
-                    </p>
-                    <div class="project-tags">
-                        <span>Docker</span>
-                        <span>Linux</span>
-                        <span>NGINX</span>
-                    </div>
-                    <a href="https://github.com/"
-                    target="_blank"
-                    rel="noopener noreferrer">
-                        GitHub 바로가기
-                    </a>
-                </article>
-
-                <article class="project-card">
-                    <h3>My Portfolio Website</h3>
-                    <p>
-                        HTML, CSS, JavaScript를 이용해
-                        반응형 자기소개 웹사이트를 제작하고 있습니다.
-                    </p>
-                    <div class="project-tags">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
-                    </div>
-                    <a href="https://github.com/"
-                    target="_blank"
-                    rel="noopener noreferrer">
-                        GitHub 바로가기
-                    </a>
-                </article>
-
+                <!-- GitHub API에서 프로젝트 카드가 자동 생성됩니다. -->
             </div>
         </section>
 

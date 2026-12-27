@@ -659,3 +659,113 @@ section {
     margin-top: 15px;
     font-weight: bold;
 }
+
+/* ========================================
+   반응형 디자인 최종 보완
+======================================== */
+
+/* 공통 */
+img {
+    max-width: 100%;
+    display: block;
+}
+
+section {
+    padding: 80px 20px;
+}
+
+/* 태블릿 */
+@media (max-width: 1024px) {
+    .skills-container,
+    .projects-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-content {
+        gap: 25px;
+    }
+}
+
+/* 모바일 */
+@media (max-width: 768px) {
+    section {
+        padding: 60px 16px;
+    }
+
+    header nav {
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    #theme-toggle {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    #menu-toggle {
+        font-size: 20px;
+    }
+
+    #hero h1 {
+        font-size: 32px;
+    }
+
+    #hero p {
+        font-size: 16px;
+    }
+
+    .about-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-image img {
+        width: 180px;
+        height: 180px;
+        margin: 0 auto;
+    }
+
+    .skills-container,
+    .projects-container {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card {
+        width: 100%;
+    }
+
+    #contact-form {
+        width: 100%;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
+
+/* 작은 모바일 */
+@media (max-width: 480px) {
+    #hero h1 {
+        font-size: 27px;
+    }
+
+    #hero a {
+        display: inline-block;
+        margin: 6px 3px;
+    }
+
+    .skill-card,
+    .project-card {
+        padding: 20px;
+    }
+
+    #scroll-top {
+        right: 15px;
+        bottom: 15px;
+    }
+}
