@@ -12,9 +12,10 @@
 - Hero, About, Skills, Projects, Contact, Footer 섹션
 - 햄버거 메뉴와 다크 모드
 - 부드러운 스크롤 및 스크롤 애니메이션
-- Contact 폼 입력값 검증
+- Contact 폼 입력값 검증 및 오류 안내
 - GitHub API를 이용한 공개 저장소 목록 표시
 - API 로딩·성공·실패·빈 데이터 상태 처리
+- API 요청 실패 시 재시도 기능
 - localStorage를 이용한 다크 모드 설정 저장 및 복원
 - GitHub Pages 배포
 
@@ -76,7 +77,7 @@ portfolio/
 
 HTML과 CSS, JavaScript를 별도 파일로 분리하고 JavaScript는 `defer` 속성으로 연결했습니다.
 
-<badge color="success">완료</badge>
+**구현 상태: 완료**
 
 ### 4-2. CSS 디자인 및 반응형 레이아웃
 
@@ -87,7 +88,7 @@ HTML과 CSS, JavaScript를 별도 파일로 분리하고 JavaScript는 `defer` �
 - 미디어 쿼리를 이용한 화면 크기별 레이아웃 조정
 - 다크 모드에 대응하는 색상 변수 구성
 
-<badge color="success">완료</badge>
+**구현 상태: 완료**
 
 ### 4-3. JavaScript 인터랙션
 
@@ -116,14 +117,14 @@ HTML과 CSS, JavaScript를 별도 파일로 분리하고 JavaScript는 `defer` �
 4. 다크 모드 버튼을 누르면 현재 테마를 반전합니다.
 5. 변경된 테마를 localStorage에 저장합니다.
 
-사용한 주요 기술:
+**사용한 주요 기술**
 
 - `document.body.dataset.theme`
 - `localStorage.getItem()`
 - `localStorage.setItem()`
 - `addEventListener()`
 
-<badge color="success">완료</badge>
+**구현 상태: 완료**
 
 ### 4-5. GitHub API 연동
 
@@ -142,23 +143,33 @@ https://api.github.com/users/jokersmile86/repos?sort=updated&per_page=6
 - `response.ok`를 이용한 HTTP 응답 확인
 - 저장소 이름, 설명, 주요 언어 표시
 - GitHub 저장소 바로가기 링크 생성
-- 요청 결과에 따라 Projects 영역 업데이트
+- JavaScript DOM 메서드를 이용한 저장소 카드 생성
+- API 요청 결과에 따른 Projects 영역 업데이트
+- 요청 실패 시 재시도 버튼 표시
 
-**현재 구현한 API 상태**
+**API 상태별 처리**
 
-| 상태 | 처리 내용 | 상태 |
+| 상태 | 처리 내용 | 구현 및 테스트 |
 |---|---|---|
 | Loading | 저장소를 불러오는 중이라는 문구 표시 | 완료 |
 | Success | 공개 저장소를 카드 형태로 표시 | 완료 |
 | Error | 요청 실패 시 오류 안내 표시 | 완료 |
 | Empty | 공개 저장소가 없을 때 안내 표시 | 완료 |
-| Retry | 버튼을 눌러 API 요청 다시 실행 | 추가 예정 |
+| Retry | 버튼을 눌러 API 요청 다시 실행 | 완료 |
+
+**테스트 방법**
+
+- Loading: 개발자 도구의 Network 탭에서 Slow 3G로 설정하여 확인
+- Success: 정상적인 네트워크 환경에서 저장소 카드 표시 확인
+- Error: 개발자 도구에서 네트워크를 Offline으로 설정하여 오류 안내 확인
+- Empty: API 응답 데이터를 임시로 빈 배열로 변경하여 빈 목록 안내 확인
+- Retry: 네트워크를 복구한 후 재시도 버튼을 눌러 저장소가 다시 표시되는지 확인
+
+※ Empty 상태 테스트 후 임시 변경 코드를 원래대로 복구하고 정상적으로 저장소가 표시되는 것까지 확인했습니다.
 
 현재 저장소 목록은 최근 업데이트 순서로 최대 6개까지 표시합니다.
 
-저장소 카드 생성에는 JavaScript DOM 메서드를 사용합니다. `createElement()`, `textContent`, `append()` 등을 활용해 API 데이터를 화면 요소로 구성합니다.
-
-<badge color="success">기본 API 연동 완료</badge>
+**구현 상태: 완료**
 
 ### 4-6. Contact 폼 유효성 검사
 
@@ -170,18 +181,26 @@ https://api.github.com/users/jokersmile86/repos?sort=updated&per_page=6
 - `trim()`을 이용한 앞뒤 공백 제거
 - 정규식을 이용한 이메일 형식 검사
 - `event.preventDefault()`를 이용한 기본 제출 동작 방지
-- 입력 결과에 따른 성공·오류 안내 표시
+- 입력 필드별 오류 메시지 표시
+- 입력 중 실시간 유효성 검사
+- 잘못된 입력란에 오류 테두리 표시
+- 정상 입력 시 성공 메시지 표시
 - 정상 입력 후 폼 초기화
 
-현재는 브라우저에서 입력값을 검사하고 결과 메시지를 보여주는 단계입니다. 실제 이메일 전송 기능은 포함하지 않습니다.
+**입력값 검사 방식**
 
-**추가 개선 예정**
+| 입력 항목 | 검사 조건 | 오류 안내 |
+|---|---|---|
+| 이름 | 빈 값 또는 공백만 입력 | 이름을 입력해 주세요. |
+| 이메일 | 빈 값 입력 | 이메일을 입력해 주세요. |
+| 이메일 | 올바르지 않은 이메일 형식 | 올바른 이메일 주소를 입력해 주세요. |
+| 메시지 | 빈 값 또는 공백만 입력 | 메시지를 입력해 주세요. |
 
-- 입력 필드별 오류 메시지 표시
-- 각 입력란에 오류 상태 시각적으로 표시
-- 오류 발생 시 해당 입력란으로 안내
+입력값이 올바르지 않으면 해당 필드에 오류 메시지와 시각적 표시를 적용합니다. 입력값을 수정하면 실시간으로 유효성을 다시 검사합니다.
 
-<badge color="success">기본 유효성 검사 완료</badge>
+※ 현재는 브라우저에서 입력값을 검사하고 결과 메시지를 보여주는 단계입니다. 실제 이메일 전송 기능은 포함하지 않습니다.
+
+**구현 상태: 완료**
 
 ## 5. 이벤트 → 상태 변경 → 화면 렌더링 흐름
 
@@ -190,10 +209,66 @@ https://api.github.com/users/jokersmile86/repos?sort=updated&per_page=6
 | 기능 | 이벤트 | 상태 변화 | 화면 업데이트 |
 |---|---|---|---|
 | 다크 모드 | 테마 버튼 클릭 | Light ↔ Dark | 전체 테마 변경 |
-| GitHub API | 페이지 로드 | Loading → Success / Empty / Error | Projects 영역 변경 |
-| Contact 폼 | 제출 버튼 클릭 | 입력값 유효성 확인 | 성공 또는 오류 메시지 |
+| GitHub API | 페이지 로드 및 재시도 클릭 | Loading → Success / Empty / Error | Projects 영역 변경 |
+| Contact 폼 | 입력 및 제출 | 유효 / 무효 | 필드별 오류 및 결과 메시지 |
 | 모바일 메뉴 | 메뉴 버튼 클릭 | 열림 ↔ 닫힘 | 메뉴 표시 변경 |
-| 스크롤 애니메이션 | 요소가 화면에 진입 | 관찰 대상의 표시 상태 변경 | 애니메이션 적용 |
+| 스크롤 애니메이션 | 요소가 화면에 진입 | 표시 상태 변경 | 애니메이션 적용 |
+
+**주요 기능의 동작 흐름**
+
+#### ① 다크 모드
+
+```text
+테마 버튼 클릭
+      ↓
+현재 테마 확인
+      ↓
+Light ↔ Dark 변경
+      ↓
+body의 data-theme 변경
+      ↓
+CSS 변수에 따라 화면 색상 변경
+      ↓
+localStorage에 테마 저장
+```
+
+#### ② GitHub API
+
+```text
+페이지 로드 또는 재시도 버튼 클릭
+      ↓
+Loading 상태 표시
+      ↓
+GitHub API 요청
+      ↓
+응답 결과 확인
+      ↓
+ ┌─────────┬─────────┬─────────┐
+Success    Empty     Error
+   ↓         ↓         ↓
+저장소 카드  빈 목록    오류 안내
+표시         안내      및 재시도 버튼
+```
+
+#### ③ Contact 폼
+
+```text
+사용자 입력
+      ↓
+input 이벤트 발생
+      ↓
+입력값 유효성 검사
+      ↓
+유효 / 무효 판단
+      ↓
+오류 메시지 및 입력란 스타일 업데이트
+      ↓
+폼 제출 시 전체 항목 재검사
+      ↓
+성공 또는 오류 메시지 표시
+```
+
+이 프로젝트에서는 별도의 프레임워크 상태 관리 기능을 사용하지 않고 JavaScript의 변수, DOM 속성, 클래스, 입력값 등을 이용해 상태를 관리합니다.
 
 이벤트를 등록하고, 상태를 변경하고, 변경된 상태에 맞춰 화면을 업데이트하는 흐름을 직접 구현하는 것이 핵심 학습 목표입니다.
 
@@ -208,38 +283,40 @@ https://api.github.com/users/jokersmile86/repos?sort=updated&per_page=6
 | 5 | JavaScript 메뉴 및 스크롤 기능 | 완료 |
 | 6 | 다크 모드 및 localStorage | 완료 |
 | 7 | Intersection Observer 애니메이션 | 완료 |
-| 8 | GitHub API 연동 | 기본 구현 완료 |
-| 9 | Contact 폼 유효성 검사 | 기본 구현 완료 |
-| 10 | API 재시도 기능 | 예정 |
-| 11 | 폼 오류 메시지 개선 | 예정 |
-| 12 | 기능별 최종 테스트 | 예정 |
+| 8 | GitHub API 연동 및 상태별 처리 | 완료 |
+| 9 | Contact 폼 유효성 검사 및 오류 표시 | 완료 |
+| 10 | API 재시도 기능 및 상태 테스트 | 완료 |
+| 11 | 이벤트 → 상태 변경 → 렌더링 흐름 정리 | 완료 |
+| 12 | 기능별 최종 테스트 | 진행 예정 |
 | 13 | README 및 증빙 자료 정리 | 진행 예정 |
 | 14 | GitHub Pages 배포 | 예정 |
 
 ## 7. 앞으로 보완할 작업
 
-### API 기능 보완
-
-- [ ] GitHub API 재시도 버튼 추가
-- [ ] 잘못된 사용자명으로 Error 상태 테스트
-- [ ] 빈 저장소 목록으로 Empty 상태 테스트
-- [ ] API 요청 실패 시 재시도 동작 확인
-
-### Contact 폼 개선
-
-- [ ] 각 입력 필드별 오류 메시지 추가
-- [ ] 잘못된 입력란에 시각적 표시 적용
-- [ ] 정상 입력과 오류 입력 각각 테스트
-
-### 최종 테스트 및 배포
+### 최종 기능 테스트
 
 - [ ] 데스크톱·태블릿·모바일 화면 확인
 - [ ] 다크 모드와 새로고침 후 테마 유지 확인
+- [ ] 모바일 메뉴 열기·닫기 및 자동 닫기 확인
+- [ ] Contact 폼의 정상 입력 및 오류 입력 재확인
+- [ ] GitHub API 상태별 처리 및 재시도 재확인
 - [ ] 브라우저 개발자 도구 콘솔 오류 확인
-- [ ] 주요 기능별 테스트 결과 정리
-- [ ] 데스크톱·모바일·다크 모드 스크린샷 준비
+
+### 화면 및 제출 자료 정리
+
+- [ ] 데스크톱 화면 스크린샷
+- [ ] 모바일 화면 스크린샷
+- [ ] 다크 모드 화면 스크린샷
+- [ ] GitHub API 상태별 테스트 증빙 정리
+- [ ] 주요 기능 및 사용 기술 설명 정리
+- [ ] 테스트 결과 및 알려진 제한 사항 정리
+
+### 배포
+
+- [ ] GitHub Pages 설정
 - [ ] GitHub Pages 배포
 - [ ] 배포 URL에서 실제 동작 확인
+- [ ] README에 배포 URL 추가
 
 ## 8. Git 작업 기록
 
@@ -252,7 +329,7 @@ git commit -m "작업 내용"
 git push origin main
 ```
 
-커밋 메시지 예시:
+**커밋 메시지 예시**
 
 ```text
 chore: initialize portfolio project structure
@@ -262,6 +339,8 @@ feat: implement navigation and dark mode
 feat: add scroll animations
 feat: validate contact form
 feat: load GitHub repositories
+feat: add GitHub API retry and state handling
+feat: improve contact form validation
 docs: update project README
 ```
 
@@ -274,6 +353,8 @@ docs: update project README
 - [ ] 다크 모드 화면 스크린샷
 - [ ] 주요 기능 및 사용 기술 설명
 - [ ] GitHub API 상태별 처리 방식 설명
+- [ ] API 재시도 기능 설명
+- [ ] Contact 폼 유효성 검사 설명
 - [ ] 이벤트 → 상태 변경 → 렌더링 흐름 설명
 - [ ] 테스트 결과 및 알려진 제한 사항
 
